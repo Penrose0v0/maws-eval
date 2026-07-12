@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maws-eval"
+version = "0.1.0"
+description = "Evaluation pipeline for action-conditioned multi-agent video world models"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "opencv-python-headless",
+    "pyyaml",
+    "scikit-image>=0.19",
+    "scipy",
+]
+
+[project.optional-dependencies]
+lpips = ["lpips"]
+fvd = ["torch"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,38 @@
+{
+    "image": "hy_maws_eval_image",
+    "runArgs": [
+        "--name=hy_maws_eval",
+        "--net=host",
+        "--ipc=host",
+        "--gpus=all",
+        "-e", "NVIDIA_DRIVER_CAPABILITIES=all", 
+        "--privileged"
+    ], 
+    "mounts": [
+        "source=${localWorkspaceFolder},target=/root/workspace,type=bind",
+        "source=/home/yang.hu/share,target=/root/share,type=bind"
+    ], 
+    "containerEnv": {
+        "HF_HOME": "/root/share/models/huggingface",
+        "HF_DATASETS_CACHE": "/root/share/datasets",
+        "CLAUDE_CODE_OAUTH_TOKEN": "${localEnv:CLAUDE_CODE_OAUTH_TOKEN}",
+        "WANDB_API_KEY": "${localEnv:WANDB_API_KEY}",
+        "HF_TOKEN": "${localEnv:HF_TOKEN}"
+    },
+    "workspaceFolder": "/root/workspace", 
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-python.black-formatter",
+                "ms-azuretools.vscode-docker",
+                "github.copilot",
+                "github.vscode-pull-request-github",
+                // "ChirtleLovesDolls.nebula-theme",
+                "zhuangtongfa.material-theme",
+                "Anthropic.claude-code"
+            ]
+        }
+    }
+}

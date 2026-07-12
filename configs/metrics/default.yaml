@@ -1,0 +1,36 @@
+# Default metric configuration.
+#
+# The dataset format is not finalized yet, so this config only defines
+# which metrics to run and their parameters. Dataset paths/layout keys
+# will be added once the final data format is decided.
+
+# Controls how raw SolarisEngine trajectory poses are interpreted.
+# See docs/CLAUDE.md, "Raw SolarisEngine Trajectory Adapter".
+pose:
+  angle_unit: radian
+  position_type: unknown_or_player_position
+
+metrics:
+  psnr:
+    enabled: true
+  ssim:
+    enabled: true
+  lpips:
+    enabled: false
+  fvd:
+    enabled: false
+  intra_agent_rpe:
+    enabled: false
+    temporal_offsets: [1, 2, 4, 8]
+    max_features: 2000
+    max_matches: 500
+    min_matches: 30
+    min_valid_matches: 20
+    max_reprojection_error_px: 50.0
+  inter_agent_rpe:
+    enabled: false
+    max_features: 2000
+    max_matches: 500
+    min_matches: 30
+    min_valid_matches: 20
+    max_reprojection_error_px: 50.0

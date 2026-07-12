@@ -1,0 +1,48 @@
+# Demo config for running metrics against the solaris-new2 (ground
+# truth) vs gamma-world (generated) datasets in this environment.
+#
+# This is a temporary/demo dataset layout, per docs/CLAUDE.md ("Current
+# Scope": "Do not hard-code a final data layout... The loader can
+# initially support a simple temporary layout for testing, but the
+# layout must be easy to replace later"). Not the final decided format.
+
+dataset:
+  gt_dir: /root/share/datasets/solaris-new2
+  generated_dir: /root/share/datasets/results/gamma-world
+  agents: [Alpha, Bravo]
+
+pose:
+  angle_unit: radian
+  position_type: unknown_or_player_position
+
+# Camera model used by RPE. 70deg vertical is Minecraft's own default
+# FOV; empirically calibrated via GT self-consistency (see docs/CLAUDE.md
+# discussion), not per-episode measured.
+camera:
+  fov_degrees: 70.0
+  fov_axis: vertical
+
+metrics:
+  psnr:
+    enabled: true
+  ssim:
+    enabled: true
+  lpips:
+    enabled: true
+  fvd:
+    enabled: true
+  intra_agent_rpe:
+    enabled: true
+    temporal_offsets: [1, 2, 4, 8]
+    max_features: 2000
+    max_matches: 500
+    min_matches: 30
+    min_valid_matches: 20
+    max_reprojection_error_px: 50.0
+  inter_agent_rpe:
+    enabled: true
+    max_features: 2000
+    max_matches: 500
+    min_matches: 30
+    min_valid_matches: 20
+    max_reprojection_error_px: 50.0

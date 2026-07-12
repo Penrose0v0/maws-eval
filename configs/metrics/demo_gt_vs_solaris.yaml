@@ -1,0 +1,53 @@
+# Demo config for running metrics against the solaris-new2 (ground
+# truth) vs Solaris (NYU VisionX) generated datasets in this environment.
+#
+# Naming note: "solaris-new2" is the ground-truth Minecraft dataset
+# collected via SolarisEngine; "Solaris" (NYU VisionX) is one of the two
+# compared MODELS. They share a name by coincidence and are not the
+# same thing -- see data/loader.py's module docstring.
+#
+# This is a temporary/demo dataset layout, per docs/CLAUDE.md ("Current
+# Scope"). Not the final decided format.
+
+dataset:
+  gt_dir: /root/share/datasets/solaris-new2
+  generated_dir: /root/share/datasets/results/solaris/eval_solaris_new2
+  agents: [Alpha, Bravo]
+  model: solaris
+
+pose:
+  angle_unit: radian
+  position_type: unknown_or_player_position
+
+# Camera model used by RPE. 70deg vertical is Minecraft's own default
+# FOV; empirically calibrated via GT self-consistency (see docs/CLAUDE.md
+# discussion), not per-episode measured. Reused as-is for Solaris (not
+# independently verified for this model's rendering).
+camera:
+  fov_degrees: 70.0
+  fov_axis: vertical
+
+metrics:
+  psnr:
+    enabled: true
+  ssim:
+    enabled: true
+  lpips:
+    enabled: true
+  fvd:
+    enabled: true
+  intra_agent_rpe:
+    enabled: true
+    temporal_offsets: [1, 2, 4, 8]
+    max_features: 2000
+    max_matches: 500
+    min_matches: 30
+    min_valid_matches: 20
+    max_reprojection_error_px: 50.0
+  inter_agent_rpe:
+    enabled: true
+    max_features: 2000
+    max_matches: 500
+    min_matches: 30
+    min_valid_matches: 20
+    max_reprojection_error_px: 50.0
